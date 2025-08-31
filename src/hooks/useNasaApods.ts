@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { fetchNasaApods } from './callData';
-import type { Astros,UseNasaApodsReturn } from '../types/types';
+import type { UseNasaApodsReturn } from '../types/types';
+import type { Astros } from '../types/types';
 
 
 

@@ -1,11 +1,13 @@
 import { useNasaApods } from "./hooks/useNasaApods";
 import PodsCard from './Components/PodsCard';
+import type{ Astros } from "./types/types";  // 👈 importa tu interfaz
 
 export function App() {
   const { data, loading, error } = useNasaApods();
 
   return (
     <div className="relative min-h-screen overflow-hidden flex flex-col">
+
       {/* Fondo estrellado */}
       <div className="absolute inset-0 bg-gradient-to-br from-indigo-950 via-purple-900 to-black -z-10">
         <div className="absolute inset-0 opacity-30">
@@ -24,7 +26,7 @@ export function App() {
         </div>
       </div>
 
-      {/* Estados de carga y error */}
+      {/* Estado de carga */}
       {loading && (
         <div className="flex-grow flex items-center justify-center p-6 text-center">
           <p className="text-2xl md:text-3xl font-bold text-white animate-pulse">
@@ -33,10 +35,11 @@ export function App() {
         </div>
       )}
 
+      {/* Estado de error */}
       {error && (
         <div className="flex-grow flex items-center justify-center p-6 text-center">
           <p className="text-lg md:text-2xl text-red-400 font-semibold">
-            ❌ Error al cargar datos
+            ❌ {error} {/* 👈 así muestras el string que definiste en types.ts */}
           </p>
         </div>
       )}
@@ -55,9 +58,10 @@ export function App() {
             </div>
           </header>
 
+          {/* Grid */}
           <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-10">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2 gap-6">
-              {data.map((item, index) => (
+              {data.map((item: Astros, index: number) => ( // 👈 tipa item e index
                 <PodsCard key={item.date ?? index} data={item} />
               ))}
             </div>

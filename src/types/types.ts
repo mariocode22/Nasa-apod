@@ -8,3 +8,11 @@ export interface Astros {
   title: string;
   url?: string;
 }
+
+
+export interface UseNasaApodsReturn {
+  data: Astros[];
+  loading: boolean;
+  error: string | null;
+  refetch: () => void;
+}
